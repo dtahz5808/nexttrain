@@ -1,52 +1,283 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>下一班车 · 下载</title>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>下一班车 · 北京地铁到站与时刻表</title>
+<meta name="description" content="下一班车：北京地铁到站倒计时、站点时刻表、线路图、出行半径，安卓 / Windows / 网页三端同源。">
+<meta name="theme-color" content="#F7F5F2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23C23A30'/%3E%3Ctext x='32' y='46' font-size='36' font-family='system-ui' font-weight='700' text-anchor='middle' fill='%23fff'%3E1%3C/text%3E%3C/svg%3E">
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#F2F5F9;color:#16202A;
- font:15px/1.6 -apple-system,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
-.wrap{max-width:680px;margin:0 auto;padding:28px 18px 60px}
-.head{display:flex;align-items:center;gap:14px;margin-bottom:6px}
-.logo{width:56px;height:56px;border-radius:16px;background:#A63A31;color:#fff;
- display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800}
-h1{font-size:22px;margin:0;font-weight:800}
-.sub{color:#7C8899;font-size:13px;margin-top:2px}
-.lead{color:#5A6878;font-size:13.5px;margin:18px 0 14px}
-.card{background:#fff;border:1px solid #E3EAF2;border-radius:18px;overflow:hidden;margin-bottom:12px}
-.row{display:flex;align-items:center;gap:14px;padding:16px 16px;text-decoration:none;color:inherit;
- border-bottom:1px solid #EEF2F7}
-.row:last-child{border-bottom:0}
-.row:active{background:#F7FAFD}
-.ico{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;
- font-size:20px;background:rgba(166,58,49,.10);color:#A63A31;flex:0 0 auto}
-.t{display:block;font-size:15.5px;font-weight:700}
-.d{display:block;font-size:12.5px;color:#8794A6;margin-top:2px}
-.go{margin-left:auto;color:#A63A31;font-weight:700;font-size:13px;white-space:nowrap}
-.note{background:#FFF8E8;border:1px solid #F5E3B8;border-radius:14px;padding:12px 14px;
- font-size:12.5px;color:#8A6A22;line-height:1.75;margin-top:14px}
-.foot{text-align:center;color:#A7B2C0;font-size:12px;margin-top:22px}
-code{background:#EEF2F7;border-radius:6px;padding:1px 5px;font-size:12px}
-</style></head>
-<body><div class="wrap">
-<div class="head"><div class="logo">1</div><div>
-<h1>下一班车</h1><div class="sub">1.0.8 构建 B3 beta1 · 北京地铁 / 市郊铁路</div></div></div>
-<p class="lead">选一个版本下载。手机点「手机版」，Windows 点「电脑版」，已经是旧版就下「更新包」。</p>
-<div class="card">
-  <a class="row" href="https://github.com/dtahz5808/nexttrain/releases/latest/download/nexttrain.apk" download><span class="ico">📱</span>
-    <span><span class="t">手机版（Android APK）</span><span class="d">6.9 MB · Android 7.0 以上</span></span>
-    <span class="go">下载</span></a>
-  <a class="row" href="https://github.com/dtahz5808/nexttrain/releases/latest/download/nexttrain-windows-lite.zip" download><span class="ico">💻</span>
-    <span><span class="t">电脑版（Windows）</span><span class="d">5.5 MB · 解压后双击 启动下一班车.vbs</span></span>
-    <span class="go">下载</span></a>
-  <a class="row" href="https://github.com/dtahz5808/nexttrain/releases/latest/download/nexttrain-update.zip" download><span class="ico">📦</span>
-    <span><span class="t">更新包</span><span class="d">3.9 MB · 装过 1.0.7（B74）的直接用</span></span>
-    <span class="go">下载</span></a>
-  <a class="row" href="web.html"><span class="ico">🌐</span>
-    <span><span class="t">网页版（HTML）</span><span class="d">浏览器直接打开，无需安装</span></span>
-    <span class="go">打开</span></a>
+:root{
+  --red:#C23A30; --red-d:#9F2C24; --red-l:#E1543F;
+  --ink:#14181d; --ink2:#5a6472; --ink3:#8d97a5;
+  --bg:#F7F5F2; --card:#fff; --line:#E7E3DD; --soft:#F3F0EB;
+  --r:20px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);background:var(--bg);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  line-height:1.6;-webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(820px 420px at 50% -160px,rgba(194,58,48,.13),transparent 72%),
+    radial-gradient(900px 520px at 100% 106%,rgba(41,110,214,.06),transparent 66%);
+  background-repeat:no-repeat;
+}
+.wrap{width:min(1120px,100% - 48px);margin:0 auto;padding:14px 0 56px}
+@media (max-width:560px){.wrap{width:calc(100% - 30px);padding-bottom:38px}}
+@media (min-width:561px) and (max-width:900px){.wrap{width:min(100% - 44px,720px)}}
+
+.route{height:clamp(34px,4.4vw,52px);margin-bottom:2px}
+.route svg{width:100%;height:100%;display:block}
+
+/* ===== 首屏舞台：左文案 / 右设备 ===== */
+.stage{display:grid;grid-template-columns:1fr;align-items:center;gap:26px;padding:6px 0 4px}
+@media (min-width:880px){
+  .stage{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(24px,4vw,54px);padding:18px 0 10px}
+}
+.hero{text-align:center}
+@media (min-width:880px){.hero{text-align:left}}
+.logo{
+  width:70px;height:70px;margin:0 auto 15px;border-radius:19px;
+  background:linear-gradient(155deg,var(--red-l),var(--red-d));
+  color:#fff;font-size:36px;font-weight:800;display:grid;place-items:center;letter-spacing:-1px;
+  box-shadow:0 15px 32px rgba(166,47,38,.26),inset 0 1px 0 rgba(255,255,255,.34);
+}
+@media (min-width:880px){.logo{margin-left:0}}
+h1{margin:0;font-size:clamp(31px,5.6vw,50px);font-weight:800;letter-spacing:1px;line-height:1.14}
+.sub{display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px;margin:11px 0 0;color:var(--ink2);font-size:clamp(13.5px,1.5vw,16px)}
+@media (max-width:879px){.sub{justify-content:center}}
+.sub span{white-space:nowrap}
+.sub i{font-style:normal;color:var(--ink3);opacity:.65}
+.ver{
+  display:inline-flex;align-items:center;gap:7px;margin-top:14px;padding:6px 14px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);font-size:12.5px;color:var(--ink2);font-weight:600;
+}
+.dot{width:7px;height:7px;border-radius:50%;background:#25C650;box-shadow:0 0 0 3px rgba(37,198,80,.16)}
+.cta{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:20px;
+  padding:16px 32px;border-radius:15px;text-decoration:none;color:#fff;font-size:16.5px;font-weight:800;
+  background:linear-gradient(160deg,#D1453A,var(--red-d));
+  box-shadow:0 14px 28px rgba(166,47,38,.26),inset 0 1px 0 rgba(255,255,255,.3);
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.cta:hover{transform:translateY(-2px);box-shadow:0 20px 34px rgba(166,47,38,.3)}
+.cta:active{transform:translateY(0) scale(.985)}
+.cta svg{width:17px;height:17px}
+@media (max-width:879px){.cta{width:100%}}
+.hint{margin:11px 0 0;color:var(--ink3);font-size:12px}
+.stats{display:flex;flex-wrap:wrap;gap:7px 18px;margin-top:18px;font-size:12px;color:var(--ink3)}
+@media (max-width:879px){.stats{justify-content:center}}
+.stats b{color:var(--ink2);font-weight:800}
+
+/* 手机预览 */
+.devicebox{position:relative;display:flex;justify-content:center}
+.device{
+  position:relative;width:clamp(228px,25vw,300px);aspect-ratio:412/915;border-radius:32px;
+  background:linear-gradient(170deg,#2b3138,#14181d);padding:9px;
+  box-shadow:0 28px 56px rgba(20,24,29,.22),0 2px 6px rgba(20,24,29,.18),inset 0 0 0 1px rgba(255,255,255,.1);
+}
+@media (max-width:560px){.device{width:min(262px,76vw)}}
+@media (max-width:560px){.dwide{display:none}}
+.dscreen{position:relative;height:100%;border-radius:25px;background:#FAF8F5;overflow:hidden}
+.dshot{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.dnotch{position:absolute;left:50%;top:8px;transform:translateX(-50%);width:72px;height:16px;border-radius:10px;background:#14181d;z-index:3}
+.dhead{padding:29px 15px 9px;display:flex;align-items:center;gap:8px}
+.dhead .b{width:25px;height:25px;border-radius:8px;background:linear-gradient(155deg,var(--red-l),var(--red-d));color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
+.dhead .n{font-size:12.5px;font-weight:800;letter-spacing:.3px}
+.dhead .t{margin-left:auto;font-size:10px;color:var(--ink3);font-weight:600}
+.dbody{padding:0 13px;flex:1;display:flex;flex-direction:column;gap:8px}
+.dcard{background:#fff;border:1px solid #ECE7E1;border-radius:13px;padding:10px 11px;box-shadow:0 6px 14px rgba(20,24,29,.05)}
+.dcard .lbl{font-size:10px;color:var(--ink3);font-weight:700;letter-spacing:.3px}
+.dcard .big{font-size:21px;font-weight:800;letter-spacing:-.6px;margin-top:1px;font-variant-numeric:tabular-nums}
+.dcard .row{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:10px;color:var(--ink2)}
+.dcard .chip{padding:1px 6px;border-radius:6px;background:var(--soft);font-size:9.5px;font-weight:700;color:var(--red)}
+.dline{display:flex;align-items:center;gap:8px;padding:6px 1px}
+.dline .tm{font-variant-numeric:tabular-nums;font-weight:800;font-size:11.5px;color:var(--red);width:40px}
+.dline .nm{font-size:11px;font-weight:700}
+.dline .rt{margin-left:auto;font-size:9.5px;color:var(--ink3)}
+.dbar{margin-top:auto;display:flex;justify-content:space-around;align-items:center;padding:8px 4px 11px;border-top:1px solid #EFEBE5;background:#fff}
+.dbar span{font-size:9.5px;color:var(--ink3);font-weight:700}
+.dbar span.on{color:var(--red)}
+.dglow{position:absolute;left:12%;right:12%;bottom:-26px;height:48px;background:radial-gradient(closest-side,rgba(194,58,48,.2),transparent);filter:blur(2px);pointer-events:none}
+
+/* ===== 说明区 ===== */
+.plat{padding:6px 0 0}
+@media (min-width:880px){.plat{padding:26px 0 0;max-width:760px}}
+.plat h2{margin:0 0 12px;font-size:clamp(19px,2.4vw,24px);font-weight:800;letter-spacing:.4px;text-align:center}
+.plat p{margin:0 auto 16px;color:var(--ink2);font-size:14px;max-width:52ch;text-align:center}
+.plist{display:grid;gap:10px;margin:0;padding:0;list-style:none;max-width:520px;margin:0 auto}
+@media (min-width:880px){.plist{grid-template-columns:1fr;max-width:560px}}
+.plist li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--ink2)}
+.plist i{flex:0 0 auto;width:20px;height:20px;border-radius:7px;background:var(--soft);color:var(--red);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:11px;margin-top:2px}
+
+/* ===== 下载 ===== */
+.sec-title{display:flex;align-items:center;gap:12px;margin:36px 0 15px}
+.sec-title h2{margin:0;font-size:15.5px;font-weight:800;letter-spacing:.5px}
+.sec-title .l{flex:1;height:1px;display:block;background:linear-gradient(90deg,var(--line),rgba(231,227,221,0))}
+.grid{display:grid;gap:12px;grid-template-columns:1fr}
+@media (min-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{
+  position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r);padding:17px 17px 15px;text-decoration:none;color:inherit;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.card:hover{transform:translateY(-3px);border-color:#DBD4CA;box-shadow:0 18px 40px rgba(20,24,29,.1),0 2px 8px rgba(20,24,29,.05)}
+.card:active{transform:translateY(-1px)}
+.chead{display:flex;align-items:center;gap:11px}
+.ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:0 0 auto}
+.ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ic.a{background:linear-gradient(160deg,#E9F7EC,#D7F0DE);color:#1E9E4A}
+.ic.w{background:linear-gradient(160deg,#E8F0FB,#D6E5F8);color:#1F63C2}
+.ic.l{background:linear-gradient(160deg,#FBE9E6,#F5D6D1);color:var(--red)}
+.ic.u{background:linear-gradient(160deg,#FFF3E2,#FCE6CB);color:#C07A18}
+.card h3{margin:0;font-size:15px;font-weight:800;letter-spacing:.3px}
+.card .tag{margin-left:auto;font-size:10px;font-weight:800;color:var(--ink3);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.card p{margin:9px 0 0;font-size:12.2px;color:var(--ink2);line-height:1.55;flex:1}
+.meta{display:flex;align-items:center;gap:8px;margin-top:13px;font-size:11px;color:var(--ink3);font-weight:600}
+.meta .go{margin-left:auto;color:var(--red);font-weight:800;display:inline-flex;align-items:center;gap:3px}
+.meta .go b{font-weight:800;font-size:12.5px}
+.card.minor{background:#FBFAF8}
+
+/* ===== 特性 ===== */
+.feat{display:grid;gap:10px;grid-template-columns:1fr}
+@media (min-width:520px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:960px){.feat{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.feat div{background:rgba(255,255,255,.66);border:1px solid var(--line);border-radius:15px;padding:14px 13px}
+.feat b{display:block;font-size:13px;font-weight:800;margin-bottom:4px;letter-spacing:.2px}
+.feat span{font-size:11.2px;color:var(--ink2);line-height:1.55}
+
+.shots{display:grid;gap:12px;grid-template-columns:1fr}
+@media (min-width:760px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.shot{display:block;position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff;t.shot{display:block;position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff;text-decoration:none;transition:transform .2s ease,box-shadow .2s ease}
+.shot:hover{transform:translateY(-3px);box-shadow:0 18px 36px rgba(20,24,29,.12)}
+.shot img{width:100%;display:block;aspect-ratio:3/4;object-fit:cover;object-position:top center;background:#FAF8F5}
+.shot.wide img{aspect-ratio:16/10}
+.shot span{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 9px;font-size:11px;font-weight:700;color:#fff;
+  background:linear-gradient(180deg,rgba(20,24,29,0),rgba(20,24,29,.62))}
+.lb{position:fixed;inset:0;background:rgba(14,17,21,.82);display:none;align-items:center;justify-content:center;padding:20px;z-index:99}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:100%;border-radius:16px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.lb .x{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:12px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);color:#fff;font-size:18px;cursor:pointer}
+footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:var(--ink3);font-size:11px;text-align:center;line-height:1.95}
+footer a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--line)}
+footer a:hover{color:var(--red);border-color:rgba(194,58,48,.3)}
+
+.rise{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s cubic-bezier(.22,.7,.3,1)}
+.rise.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rise{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="route" aria-hidden="true">
+    <svg viewBox="0 0 1000 52" preserveAspectRatio="none">
+      <path d="M0 37 C150 37 205 13 330 13 S530 43 650 31 790 9 1000 17" fill="none" stroke="#C23A30" stroke-width="3.4" stroke-linecap="round" opacity=".38"/>
+      <path d="M0 37 C150 37 205 13 330 13" fill="none" stroke="#C23A30" stroke-width="3.4" stroke-linecap="round"/>
+      <g fill="#F7F5F2" stroke="#C23A30" stroke-width="2.1">
+        <circle cx="112" cy="34" r="4.4"/><circle cx="232" cy="19" r="4.4"/><circle cx="330" cy="13" r="4.4"/>
+        <circle cx="462" cy="27" r="4.4"/><circle cx="655" cy="31" r="4.4"/><circle cx="828" cy="13" r="4.4"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="stage">
+    <section class="hero rise">
+      <div class="logo">1</div>
+      <h1>下一班车</h1>
+      <p class="sub"><span>北京地铁</span><i>·</i><span>到站倒计时</span><i>·</i><span>站点时刻表</span><i>·</i><span>出行半径</span></p>
+      <div class="ver"><span class="dot"></span>1.0.8 · B93 beta1</div>
+      <div><a class="cta" href="./web.html">进入网页版
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+      </a></div>
+      <p class="hint">不用安装，浏览器直接打开 · 手机 / 平板 / 电脑通用</p>
+      <div class="stats"><span><b>36</b> 条线路</span><span><b>390</b> 座车站</span><span><b>11281</b> 班次</span><span><b>3</b> 端同源</span></div>
+    </section>
+
+    <div class="devicebox rise">
+      <div class="device">
+        <div class="dscreen">
+          <img class="dshot" src="./shot-home.jpg" alt="下一班车 App 首页：到站倒计时与最近班次">
+        </div>
+      </div>
+      <div class="dglow"></div>
+    </div>
+  </div>
+
+  <section class="plat rise">
+    <h2>一张线路图，装下整座城的时刻</h2>
+    <p>选中站、看到站、看换乘，再到「从这儿出发 30 分钟能到哪」，都在同一个界面里完成。手机竖着用、平板横着用、电脑开浮窗用，布局都会自己让位。</p>
+    <ul class="plist">
+      <li><i>1</i><span>按当前时刻算下一班，站序、开门方向、换乘口提示一起给</span></li>
+      <li><i>2</i><span>站点时刻表：首末班、逐班分钟圈、单班全程用时</span></li>
+      <li><i>3</i><span>出行半径：15 / 30 / 45 / 60 分钟能摸到哪些站</span></li>
+    </ul>
+  </section>
+
+  <div class="sec-title"><h2>下载安装包</h2><span class="l"></span></div>
+  <div class="grid">
+    <a class="card rise" href="https://github.com/dtahz5808/nexttrain/releases/latest/download/nexttrain.apk">
+      <div class="chead"><div class="ic a"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M10 18.4h4"/></svg></div>
+        <h3>安卓版 APK</h3><span class="tag">Android</span></div>
+      <p>直装到手机，支持到站倒计时、桌面小组件与分享卡片</p>
+      <div class="meta"><span>7.0 MB</span><span>v1.0.8</span><span class="go"><b>下载</b> →</span></div>
+    </a>
+
+    <a class="card rise" href="https://github.com/dtahz5808/nexttrain/releases/latest/download/nexttrain-windows-lite.zip">
+      <div class="chead"><div class="ic l"><svg viewBox="0 0 24 24"><path d="M4 7.5a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6.6a3 3 0 0 1-3 3H9"/><path d="M4 7.5v9M7 20.2h6.6"/></svg></div>
+        <h3>Windows 电脑版</h3><span class="tag">轻量 · 免安装</span></div>
+      <p>解压双击启动，用本机浏览器跑；等时圈、账单、时刻表都是能随手拖的浮窗</p>
+      <div class="meta"><span>5.6 MB</span><span>无需 .NET</span><span class="go"><b>下载</b> →</span></div>
+    </a>
+
+    <a class="card minor rise" href="https://github.com/dtahz5808/nexttrain/releases/latest/download/nexttrain-update.zip">
+      <div class="chead"><div class="ic u"><svg viewBox="0 0 24 24"><path d="M12 3.6v10.2M8.2 10.2L12 14l3.8-3.8"/><path d="M4.4 15.4v2.4a2.6 2.6 0 0 0 2.6 2.6h10a2.6 2.6 0 0 0 2.6-2.6v-2.4"/></svg></div>
+        <h3>增量更新包</h3><span class="tag">更新</span></div>
+      <p>只给已经装过前一版的用户，体积小、覆盖安装即可</p>
+      <div class="meta"><span>4.0 MB</span><span>B210 → B211</span><span class="go"><b>下载</b> →</span></div>
+    </a>
+  </div>
+
+  <div class="sec-title"><h2>界面实拍</h2><span class="l"></span></div>
+  <div class="shots">
+    <a class="shot wide rise" data-src="./shot-iso.jpg"><img src="./shot-iso.jpg" alt="桌面等时圈" loading="lazy"><span>电脑版 · 出行半径浮窗，随手拖</span></a>
+    <a class="shot wide rise" data-src="./shot-desktop.jpg"><img src="./shot-desktop.jpg" alt="桌面首页" loading="lazy"><span>电脑版 · 双栏宽屏首页</span></a>
+  </div>
+
+  <div class="sec-title"><h2>能做什么</h2><span class="l"></span></div>
+  <div class="feat">
+    <div><b>到站倒计时</b><span>按当前时刻推下一班，站序与车门位置提示</span></div>
+    <div><b>站点时刻表</b><span>首末班、逐班分钟圈、单班全程时刻</span></div>
+    <div><b>线路图</b><span>36 条线示意/真实比例、比两站、选中换乘</span></div>
+    <div><b>出行半径</b><span>30/45/60 分钟能到哪些站，一眼看全</span></div>
+  </div>
+
+  <footer>
+    版本 1.0.8 · B93 beta1 &nbsp;|&nbsp; 更新于 2026-12-19<br>
+    时刻数据来源 <a href="https://github.com/BoyInTheSun/beijing-subway-schedule">BoyInTheSun/beijing-subway-schedule</a>（CC BY-SA 4.0）<br>
+    <a href="https://github.com/dtahz5808/nexttrain">github.com/dtahz5808/nexttrain</a>
+  </footer>
 </div>
-<div class="note">手机版 / 电脑版 / 更新包 走 GitHub Release 下载（单个文件可到 2GB）；
- 网页版就在本站直接打开。<br>发新版本时只需新建一个 Release，页面上的版本号与链接不用改。</div>
-<div class="foot">下一班车 · GitHub Pages 分发页</div>
-</div></body></html>
+<script>
+(function(){
+  var els=[].slice.call(document.querySelectorAll('.rise'));
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(en){ if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);} });
+  },{rootMargin:'0px 0px -6% 0px',threshold:.06});
+  els.forEach(function(e,i){ io.observe(e); setTimeout(function(){e.classList.add('in')},120+i*40); });
+  var lb=document.createElement('div'); lb.className='lb';
+  lb.innerHTML='<button class="x" type="button" aria-label="关闭">✕</button><img alt="">';
+  document.body.appendChild(lb);
+  var lbImg=lb.querySelector('img');
+  document.querySelectorAll('.shot').forEach(function(a){
+    a.addEventListener('click',function(ev){ev.preventDefault();lbImg.src=a.getAttribute('data-src');lb.classList.add('on');});
+  });
+  lb.addEventListener('click',function(){lb.classList.remove('on');lbImg.src='';});
+})();
+</script>
+</body>
+</html>

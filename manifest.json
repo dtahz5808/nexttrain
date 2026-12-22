@@ -1,0 +1,274 @@
+{
+ "version": "1.0.10",
+ "build": 247,
+ "generated": "2026-12-22",
+ "note": "按线路拆分的运行图数据包。App 启动时比对 manifest 里的 sha256，只下载变化的线路，写进 IndexedDB 后运行图立即生效。 另含 cross-fs9.json：房山线—9号线跨线车（工作日高峰）时刻表。",
+ "map": {
+  "file": "map.xml",
+  "sha256": "5c880a847e3c71851317ad8a8ae6de5f4ec2044754c4c58058bd42b4b1d2614a",
+  "size": 179469
+ },
+ "lines": [
+  {
+   "id": "1",
+   "name": "1号线八通线",
+   "file": "line1.json",
+   "color": "#A4343A",
+   "sha256": "65b458e7db65202a63ee029d10891d9f10d2890339fdfc7721b612f28d62f32e",
+   "size": 869808,
+   "trains": 1254
+  },
+  {
+   "id": "2",
+   "name": "2号线",
+   "file": "line2.json",
+   "color": "#004B87",
+   "sha256": "43364e1a6eb0d10c87f4887f318b420b93e4802a601cc07949a3e57b24694119",
+   "size": 293377,
+   "trains": 719
+  },
+  {
+   "id": "3",
+   "name": "3号线",
+   "file": "line3.json",
+   "color": "#D90627",
+   "sha256": "25d9134b923befc4661f41bf5f7c7ddfeb2a9f7799b2e40cff0d5121bb91d994",
+   "size": 172415,
+   "trains": 718
+  },
+  {
+   "id": "4",
+   "name": "4号线大兴线",
+   "file": "line4.json",
+   "color": "#008C95",
+   "sha256": "39b05c0a61d5c4f8f4d68f0976f3c86d5eb7a5487426d4e1a95c22f297e038c1",
+   "size": 884153,
+   "trains": 1165
+  },
+  {
+   "id": "5",
+   "name": "5号线",
+   "file": "line5.json",
+   "color": "#AA0061",
+   "sha256": "f1ccafdf334fc78c642671d6e04971b5867b692b9a2e0fe1921d0204f9713da3",
+   "size": 518847,
+   "trains": 928
+  },
+  {
+   "id": "6",
+   "name": "6号线",
+   "file": "line6.json",
+   "color": "#B58500",
+   "sha256": "1149eb8e1c50b22c456ddc421326cd4c5048c66a1b5b978ef61bebf03b49e9c2",
+   "size": 672782,
+   "trains": 933
+  },
+  {
+   "id": "7",
+   "name": "7号线",
+   "file": "line7.json",
+   "color": "#FFC56E",
+   "sha256": "6731e8e5c8fced55e406d0cda15a2d1f8b44697e45692462eee739eebe867d03",
+   "size": 429319,
+   "trains": 692
+  },
+  {
+   "id": "8",
+   "name": "8号线",
+   "file": "line8.json",
+   "color": "#009B77",
+   "sha256": "452f4e2c4057db910bac26448b52de190e1af95cb8c45cf432f0bcb959b1d392",
+   "size": 612645,
+   "trains": 819
+  },
+  {
+   "id": "9",
+   "name": "9号线",
+   "file": "line9.json",
+   "color": "#97D700",
+   "sha256": "065a8095ee9f7e774030068d1372a4f0ee9dc45a6bb6bee9787d7d7dd409fd86",
+   "size": 257171,
+   "trains": 772
+  },
+  {
+   "id": "10",
+   "name": "10号线",
+   "file": "line10.json",
+   "color": "#0092BC",
+   "sha256": "4d30b375a7656b57a07aa40f829523f461cb2dfe32a79550f4792cf3352e2779",
+   "size": 985941,
+   "trains": 1110
+  },
+  {
+   "id": "11",
+   "name": "11号线",
+   "file": "line11.json",
+   "color": "#FF8674",
+   "sha256": "b964bbc4009837114abc9c3f44ec88c6722431fc3eb0301e7776d768ad673c94",
+   "size": 41479,
+   "trains": 418
+  },
+  {
+   "id": "12",
+   "name": "12号线",
+   "file": "line12.json",
+   "color": "#9C4F01",
+   "sha256": "49d7aaf234e76dc3b533c644a168854b09981ddb54f6d3b69ffb9861ea2380f6",
+   "size": 334931,
+   "trains": 758
+  },
+  {
+   "id": "13",
+   "name": "13号线",
+   "file": "line13.json",
+   "color": "#F4DA40",
+   "sha256": "47edded5713a6e6a58494b8fc0c630f8fbf97d1a025ac33752a9fda53b220118",
+   "size": 276390,
+   "trains": 821
+  },
+  {
+   "id": "14",
+   "name": "14号线",
+   "file": "line14.json",
+   "color": "#CA9A8E",
+   "sha256": "0c0120faa3b6b4e36e262079878cd293c5102573652cccbc8c71792e8adc45d7",
+   "size": 551693,
+   "trains": 748
+  },
+  {
+   "id": "15",
+   "name": "15号线",
+   "file": "line15.json",
+   "color": "#653279",
+   "sha256": "3183a4f1a04bab76653f4c6a93948f8e70b667280d85b79781354eaaba6126c1",
+   "size": 328462,
+   "trains": 799
+  },
+  {
+   "id": "16",
+   "name": "16号线",
+   "file": "line16.json",
+   "color": "#6BA539",
+   "sha256": "9c6ef391ab9f6090046fe6ab5a59a68f1667853dd654b9495caefa0ce4b584f8",
+   "size": 379567,
+   "trains": 546
+  },
+  {
+   "id": "17",
+   "name": "17号线",
+   "file": "line17.json",
+   "color": "#00ABAB",
+   "sha256": "4d6136d96eeeac64e7e518e35d38ce3d3ee0781f8f4bbc52b4502e63864bd771",
+   "size": 247249,
+   "trains": 542
+  },
+  {
+   "id": "18",
+   "name": "18号线",
+   "file": "line18.json",
+   "color": "#5B4B9E",
+   "sha256": "cd7116b0c00ad120c9878137c09380fbc5c39db7e4dfc9625cec364fe4caa0d5",
+   "size": 167497,
+   "trains": 618
+  },
+  {
+   "id": "19",
+   "name": "19号线",
+   "file": "line19.json",
+   "color": "#D3A3C9",
+   "sha256": "23f0cfdc5715c4799b0aa35aebb797750a8afebef6c0fba2f30bd6478791a7ba",
+   "size": 147247,
+   "trains": 654
+  },
+  {
+   "id": "YZ",
+   "name": "亦庄线",
+   "file": "yizhuang.json",
+   "color": "#E40077",
+   "sha256": "78b42188bf3a6e00bd1bc2e22de04df833cb6b0608770cfd870b95d44f80531a",
+   "size": 186120,
+   "trains": 562
+  },
+  {
+   "id": "FS",
+   "name": "房山线",
+   "file": "fangshan.json",
+   "color": "#D86018",
+   "sha256": "1791e5e14da8c6817d9f91c33d195e3c6db6f3be2486cfa34a634b51fd6d61ee",
+   "size": 256372,
+   "trains": 692
+  },
+  {
+   "id": "S1",
+   "name": "S1线",
+   "file": "s1.json",
+   "color": "#A45A2A",
+   "sha256": "06de9b2ef2c38086890e91a0045416ff20ce8bad7dea666d5e8618260d1ab98b",
+   "size": 83754,
+   "trains": 470
+  },
+  {
+   "id": "CP",
+   "name": "昌平线",
+   "file": "changping.json",
+   "color": "#D986BA",
+   "sha256": "429c91fe0c733b8cbc9dcbbcd46732a421e7453464df8574eb429ce39af500d7",
+   "size": 363969,
+   "trains": 838
+  },
+  {
+   "id": "XJ",
+   "name": "西郊线",
+   "file": "xijiao.json",
+   "color": "#E1261C",
+   "sha256": "5c01123e5b1599a09d5afbb4d13f391fac3896eb9ffdda925c66e55c1c7da014",
+   "size": 89330,
+   "trains": 624
+  },
+  {
+   "id": "T1",
+   "name": "亦庄T1线",
+   "file": "t1.json",
+   "color": "#888",
+   "sha256": "e7e39772d6e478da14187c306fe2f9f1c8ad31195e778b1e8a372e40cdd3dd74",
+   "size": 104152,
+   "trains": 306
+  },
+  {
+   "id": "YF",
+   "name": "燕房线",
+   "file": "yanfang.json",
+   "color": "#D86018",
+   "sha256": "104937d82d13a9840e0d2dbf3b3872ca79afcaae14e0516b1b574e8e42270255",
+   "size": 112986,
+   "trains": 548
+  },
+  {
+   "id": "JC",
+   "name": "首都机场线",
+   "file": "airport-capital.json",
+   "color": "#A292B3",
+   "sha256": "4d88a8ae4d1ef078dda3ab6c4463799ea6204e43c9fdc662d642b65b13e1acca",
+   "size": 45512,
+   "trains": 352
+  },
+  {
+   "id": "DX",
+   "name": "大兴机场线",
+   "file": "airport-daxing.json",
+   "color": "#0049A5",
+   "sha256": "93a937458c552ba34b40fb001bb0e71dbf5da92f6c44be4c46f24efbf11ec1e2",
+   "size": 35144,
+   "trains": 438
+  }
+ ],
+ "cross": [
+  {
+   "id": "FS9",
+   "name": "房山线—9号线跨线车",
+   "file": "cross-fs9.json",
+   "sha256": "6518da1545353a00a3a3c64a800b27919332ab3040f6b579e009e4f5ba62559b",
+   "size": 9416
+  }
+ ]
+}

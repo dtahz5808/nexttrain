@@ -1,0 +1,27 @@
+name: move-data-files
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  move:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move json/xml into data/
+        run: |
+          mkdir -p data
+          for f in *.json *.xml; do
+            if [ -f "$f" ]; then
+              git mv "$f" "data/$f" 2>/dev/null || mv "$f" "data/$f"
+            fi
+          done
+          git config user.name "nexttrain-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing to move"
+          else
+            git commit -m "chore: move line data into data/"
+            git push
+          fi

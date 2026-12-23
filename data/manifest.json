@@ -1,8 +1,8 @@
 {
- "version": "1.0.10",
- "build": 247,
+ "version": "1.0.13",
+ "build": 250,
  "generated": "2026-12-22",
- "note": "按线路拆分的运行图数据包。App 启动时比对 manifest 里的 sha256，只下载变化的线路，写进 IndexedDB 后运行图立即生效。 另含 cross-fs9.json：房山线—9号线跨线车（工作日高峰）时刻表。",
+ "note": "按线路拆分的运行图数据包。App 启动时比对 manifest 里的 sha256，只下载变化的线路，写进 IndexedDB 后运行图立即生效。 另含 cross-fs9.json：房山线—9号线跨线车（工作日高峰）官方时刻表（早 7:10–8:22 / 晚 17:03–18:42，10+10 班）。",
  "map": {
   "file": "map.xml",
   "sha256": "5c880a847e3c71851317ad8a8ae6de5f4ec2044754c4c58058bd42b4b1d2614a",
@@ -267,8 +267,8 @@
    "id": "FS9",
    "name": "房山线—9号线跨线车",
    "file": "cross-fs9.json",
-   "sha256": "6518da1545353a00a3a3c64a800b27919332ab3040f6b579e009e4f5ba62559b",
-   "size": 9416
+   "sha256": "acecd892dca93e323a07d5b27acab5512d1c9ba75435c3e55e6141559f248293",
+   "size": 9527
   }
  ]
 }
